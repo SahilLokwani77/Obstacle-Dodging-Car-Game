@@ -2,8 +2,10 @@
 
 WINDOW_WIDTH = 800
 WINDOW_HEIGHT = 600
+BG_SCROLL_SPEED = 180
 
 function love.load()
+    math.randomseed(os.time())
     love.window.setMode(WINDOW_WIDTH, WINDOW_HEIGHT, {fullscreen=false, resizable=false})
     love.window.setTitle("Obstacle Dodging Car Game")
 
@@ -61,7 +63,7 @@ end
 function love.update(dt)
     if gamePaused or gameOver then return end
 
-    bgY = (bgY + 180 * dt) % background:getHeight()
+    bgY = (bgY + BG_SCROLL_SPEED * dt) % background:getHeight()
 
     if love.keyboard.isDown("left") then
         car.x = car.x - car.speed * dt
@@ -87,7 +89,7 @@ function love.update(dt)
             y = -40,
             width = 40,
             height = 30,
-            speed = 100
+            speed = BG_SCROLL_SPEED
         })
     end
 
@@ -117,7 +119,7 @@ function love.update(dt)
             y = -16,
             width = 16,
             height = 16,
-            speed = 100
+            speed = BG_SCROLL_SPEED
         })
     end
 
@@ -201,7 +203,14 @@ end
 function love.keypressed(key)
     if key == "r" and gameOver then
         love.event.quit("restart")
-    elseif key == "p" then
+    elseif key == "p" and not gameOver then
         gamePaused = not gamePaused
+        if gamePaused then
+            bgm:pause()
+            engineRevSound:pause()
+        else
+            bgm:play()
+            engineRevSound:play()
+        end
     end
 end

@@ -37,15 +37,26 @@ Control your car, avoid obstacles, collect powerups, and survive as long as poss
 
 ---
 
-## 🖼️ Screenshot
-
-![Gameplay](assets/screenshot.png) <!-- Replace with actual uploaded screenshot path -->
-
----
-
 ## 🚀 Getting Started
 
 1. Install [LÖVE2D](https://love2d.org/)
 2. Clone this repo:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Obstacle-Dodging-Car-Game.git
+   git clone https://github.com/SahilLokwani77/Obstacle-Dodging-Car-Game.git
+   ```
+3. Run the game from the repository root:
+   ```bash
+   love "Obstacle Dodging Car Game"
+   ```
+
+---
+
+## 🧪 Testing and QA
+
+- `QA/TEST_CASES.md`: manual test cases (movement, collisions, powerups, pause, restart)
+- `QA/BUG_LOG.md`: bugs found, with severity, reproduction steps and fixes
+- `QA/headless_tests.lua`: automated logic tests that run `main.lua` with a mocked LÖVE API (needs plain Lua):
+  ```bash
+  lua QA/headless_tests.lua "Obstacle Dodging Car Game/main.lua"
+  ```
+  These cover game logic only, not graphics or audio output.
